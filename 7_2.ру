@@ -1,0 +1,36 @@
+import user_manager
+
+users = {}
+
+while True:
+    command = input("\nВведите команду (add, remove, list, exit): ").strip().lower()
+
+    if command == "add":
+        name = input("Введите имя: ").strip()
+        if not name:
+            print("Ошибка: имя не может быть пустым.")
+            continue
+        age_input = input("Введите возраст: ").strip()
+        try:
+            age = int(age_input)
+        except ValueError:
+            print("Ошибка: возраст должен быть целым числом.")
+            continue
+        if age <= 0 or age > 150:
+            print("Ошибка: возраст должен быть от 1 до 150.")
+            continue
+        user_manager.add_user(users, name, age)
+
+    elif command == "remove":
+        name = input("Введите имя для удаления: ").strip()
+        user_manager.remove_user(users, name)
+
+    elif command == "list":
+        user_manager.list_users(users)
+
+    elif command == "exit":
+        print("Программа завершена.")
+        break
+
+    else:
+        print("Ошибка: неизвестная команда. Доступны: add, remove, list, exit.")
