@@ -1,0 +1,104 @@
+# Домашнее задание 6: реестр участников мероприятия
+# Словарь: ключ — кортеж (имя, фамилия), значение — множество интересов
+
+participants = {}  # начинаем с пустого словаря участников
+
+
+def add_participant(registry):
+    """Добавляет нового участника в реестр."""
+    data = input("Введите имя, фамилию и интересы через запятую: ").strip()
+
+    # Разбиваем ввод на части: имя, фамилия, интересы
+    parts = data.split(",")
+    if len(parts) < 3:
+        print("Ошибка: нужно ввести минимум имя, фамилию и один интерес.")
+        return
+
+    name = parts[0].strip()
+    surname = parts[1].strip()
+
+    # Проверяем, что имя и фамилия не пустые
+    if not name or not surname:
+        print("Ошибка: имя и фамилия не могут быть пустыми.")
+        return
+
+    interests = set()
+    for item in parts[2:]:
+        item = item.strip()
+        if item:  # пропускаем пустые элементы
+            interests.add(item)
+
+    if not interests:
+        print("Ошибка: должен быть указан хотя бы один интерес.")
+        return
+
+    key = (name, surname)  # ключ — кортеж из имени и фамилии
+
+    if key in registry:
+        print(f"Участник {name} {surname} уже зарегистрирован. Интересы обновлены.")
+    else:
+        print(f"Участник {name} {surname} успешно зарегистрирован.")
+
+    registry[key] = interests  # значение — множество интересов
+
+
+def remove_participant(registry):
+    """Удаляет участника из реестра."""
+    data = input("Введите имя и фамилию через запятую: ").strip()
+
+    parts = data.split(",")
+    if len(parts) != 2:
+        print("Ошибка: введите ровно имя и фамилию, разделённые запятой.")
+        return
+
+    name = parts[0].strip()
+    surname = parts[1].strip()
+    key = (name, surname)
+
+    # Проверяем, существует ли участник, — программа не должна падать
+    if key in registry:
+        del registry[key]
+        print(f"Участник {name} {surname} удалён из реестра.")
+    else:
+        print(f"Ошибка: участник {name} {surname} не найден в реестре.")
+
+
+def list_participants(registry):
+    """Показывает всех участников с их интересами."""
+    if not registry:
+        print("Реестр пуст — участников пока нет.")
+        return
+
+    print("\n--- Список участников ---")
+    for key, interests in registry.items():
+        name, surname = key  # распаковываем кортеж
+        # Сортируем интересы для стабильного вывода
+        interests_str = ", ".join(sorted(interests))
+        print(f"{name} {surname}: {interests_str}")
+    print("-------------------------")
+
+
+def main():
+    """Основной цикл программы: запрашивает команды, пока не введут exit."""
+    print("Реестр участников мероприятия.")
+    print("Команды: add — добавить, remove — удалить, list — список, exit — выход.")
+
+    while True:
+        command = input("\nВведите команду: ").strip().lower()
+
+        if command == "add":
+            add_participant(participants)
+        elif command == "remove":
+            remove_participant(participants)
+        elif command == "list":
+            list_participants(participants)
+        elif command == "exit":
+            print("Программа завершена. До встречи!")
+            break
+        else:
+            print("Ошибка: неизвестная команда. Доступны: add, remove, list, exit.")
+
+
+# Запускаем программу, только если файл запущен напрямую
+if __name__ == "__main__":
+    main()
