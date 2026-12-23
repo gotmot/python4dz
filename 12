@@ -1,0 +1,113 @@
+from collections import deque
+
+# --- СТЕК: задачи (последняя добавленная — выполняется первой) ---
+def stack_menu():
+    tasks = []  # список задач, работает как стек
+
+    while True:
+        print("\n--- Управление задачами (стек) ---")
+        print("add — добавить задачу")
+        print("done — выполнить последнюю задачу")
+        print("view — показать список задач")
+        print("back — вернуться к выбору режима")
+        command = input("Введите команду: ").strip().lower()
+
+        if command == "add":
+            task = input("Введите задачу: ").strip()
+            if task:
+                # append кладёт элемент на вершину стека
+                tasks.append(task)
+                print(f"Задача «{task}» добавлена на вершину стека.")
+            else:
+                print("Ошибка: задача не может быть пустой.")
+
+        elif command == "done":
+            if tasks:
+                # pop снимает последний добавленный элемент (LIFO)
+                completed = tasks.pop()
+                print(f"Задача «{completed}» выполнена и удалена.")
+            else:
+                print("Ошибка: список задач пуст — нечего выполнять.")
+
+        elif command == "view":
+            if tasks:
+                print("Список задач (сверху — последняя добавленная):")
+                for i in range(len(tasks) - 1, -1, -1):
+                    print(f"{len(tasks) - i}. {tasks[i]}")
+            else:
+                print("Список задач пуст.")
+
+        elif command == "back":
+            break
+
+        else:
+            print("Ошибка: неизвестная команда. Доступны: add, done, view, back.")
+
+
+# --- ОЧЕРЕДЬ: очередь на помощь (первым пришёл — первым обслужен) ---
+def queue_menu():
+    queue = deque()  # deque — эффективная очередь из модуля collections
+
+    while True:
+        print("\n--- Очередь на помощь ---")
+        print("add — добавить человека в очередь")
+        print("serve — обслужить первого в очереди")
+        print("view — показать очередь")
+        print("back — вернуться к выбору режима")
+        command = input("Введите команду: ").strip().lower()
+
+        if command == "add":
+            name = input("Введите имя: ").strip()
+            if name:
+                queue.append(name)
+                print(f"{name} добавлен(а) в очередь.")
+            else:
+                print("Ошибка: имя не может быть пустым.")
+
+        elif command == "serve":
+            if queue:
+                # popleft забирает первого, кто встал в очередь (FIFO)
+                served = queue.popleft()
+                print(f"{served} получил(а) помощь и покинул(а) очередь.")
+            else:
+                print("Ошибка: очередь пуста — некого обслуживать.")
+
+        elif command == "view":
+            if queue:
+                print("Очередь (первым будет обслужен первый в списке):")
+                for i, name in enumerate(queue, start=1):
+                    print(f"{i}. {name}")
+            else:
+                print("Очередь пуста.")
+
+        elif command == "back":
+            break
+
+        else:
+            print("Ошибка: неизвестная команда. Доступны: add, serve, view, back.")
+
+
+# --- Основной цикл программы ---
+def main():
+    print("Программа для организации учёбы.")
+    print("Выберите режим: задачи — через стек, помощь — через очередь.")
+
+    while True:
+        print("\n=== Главное меню ===")
+        print("stack — управление задачами (стек)")
+        print("queue — очередь на помощь")
+        print("exit — выход из программы")
+        command = input("Введите команду: ").strip().lower()
+
+        if command == "stack":
+            stack_menu()
+        elif command == "queue":
+            queue_menu()
+        elif command == "exit":
+            print("Программа завершена.")
+            break
+        else:
+            print("Ошибка: неизвестная команда. Доступны: stack, queue, exit.")
+
+
+main()
