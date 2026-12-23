@@ -1,0 +1,34 @@
+tasks = ["Сделать домашнюю работу", "Помыть посуду", "Прочитать книгу"]
+
+task_iterator = iter(tasks)
+
+print("Список дел готов к выполнению!")
+print("Команды: next — выполнить следующую задачу, list — показать оставшиеся, exit — выход.")
+
+while True:
+    command = input("\nВведите команду (next, list, exit): ").strip().lower()
+
+    if command == "next":
+        try:
+            task = next(task_iterator)
+            print(f"Выполняется задача: {task}")
+            print("Задача выполнена!")
+        except StopIteration:
+            print("Все задачи выполнены")
+
+    elif command == "list":
+        remaining = list(task_iterator)
+        if not remaining:
+            print("Все задачи выполнены")
+        else:
+            print("Оставшиеся задачи:")
+            for task in remaining:
+                print(f"- {task}")
+            task_iterator = iter(remaining)
+
+    elif command == "exit":
+        print("Программа завершена.")
+        break
+
+    else:
+        print("Ошибка: неизвестная команда. Доступны: next, list, exit.")
